@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clone de interface de e-commerce feito com HTML, CSS e JavaScript para fins de estudo e portfólio.">
+  <title>Clone Amazon — HTML, CSS e JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ======= Topo ======= -->
+  <header class="header">
+    <a class="logo" href="#" aria-label="Página inicial">amazon<span>.clone</span></a>
+
+    <button class="header-item location" type="button">
+      <small>Enviar para</small>
+      <strong>Vila Velha, ES</strong>
+    </button>
+
+    <form class="search" id="search-form" role="search">
+      <select id="search-category" aria-label="Categoria da busca">
+        <option value="todos">Todos</option>
+        <option value="eletronicos">Eletrônicos</option>
+        <option value="casa">Casa</option>
+        <option value="livros">Livros</option>
+        <option value="esporte">Esporte</option>
+      </select>
+      <input id="search-input" type="search" placeholder="Pesquisar produtos..." aria-label="Pesquisar produtos">
+      <button type="submit" aria-label="Buscar">🔍</button>
+    </form>
+
+    <button class="header-item" type="button">
+      <small>Olá, faça seu login</small>
+      <strong>Contas e Listas ▾</strong>
+    </button>
+    <button class="header-item" type="button">
+      <small>Devoluções</small>
+      <strong>e Pedidos</strong>
+    </button>
+    <button class="header-item cart-button" id="open-cart" type="button" aria-label="Abrir carrinho">
+      <span class="cart-icon">🛒<span class="cart-count" id="cart-count">0</span></span>
+      <strong>Carrinho</strong>
+    </button>
+  </header>
+
+  <!-- ======= Menu de categorias ======= -->
+  <nav class="nav" aria-label="Categorias">
+    <button class="nav-link active" data-filter="todos" type="button">☰ Todos</button>
+    <button class="nav-link" data-filter="eletronicos" type="button">Eletrônicos</button>
+    <button class="nav-link" data-filter="casa" type="button">Casa e Cozinha</button>
+    <button class="nav-link" data-filter="livros" type="button">Livros</button>
+    <button class="nav-link" data-filter="esporte" type="button">Esporte</button>
+    <span class="nav-deal">Ofertas do dia terminam em <strong id="countdown">--:--:--</strong></span>
+  </nav>
+
+  <!-- ======= Banner principal (carrossel) ======= -->
+  <section class="hero" aria-label="Destaques">
+    <button class="hero-arrow" id="hero-prev" type="button" aria-label="Banner anterior">‹</button>
+    <div class="hero-slide" id="hero-slide">
+      <h1 id="hero-title"></h1>
+      <p id="hero-text"></p>
+    </div>
+    <button class="hero-arrow" id="hero-next" type="button" aria-label="Próximo banner">›</button>
+    <div class="hero-dots" id="hero-dots"></div>
+  </section>
+
+  <main class="container">
+    <!-- ======= Barra de ferramentas ======= -->
+    <div class="toolbar">
+      <h2 id="results-title">Recomendados para você</h2>
+      <label>Ordenar por
+        <select id="sort-select">
+          <option value="relevancia">Relevância</option>
+          <option value="menor-preco">Menor preço</option>
+          <option value="maior-preco">Maior preço</option>
+          <option value="avaliacao">Melhor avaliação</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- ======= Grade de produtos (renderizada pelo JavaScript) ======= -->
+    <section class="grid" id="product-grid" aria-live="polite"></section>
+    <p class="empty" id="empty-message" hidden>Nenhum produto encontrado. Tente outra busca.</p>
+  </main>
+
+  <!-- ======= Carrinho lateral ======= -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Seu carrinho</h2>
+      <button id="close-cart" type="button" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer-items" id="cart-items"></div>
+    <div class="drawer-footer">
+      <p class="cart-total">Subtotal: <strong id="cart-total">R$ 0,00</strong></p>
+      <button class="btn-primary" id="checkout" type="button">Fechar pedido</button>
+      <p class="checkout-message" id="checkout-message" role="status"></p>
+    </div>
+  </aside>
+
+  <!-- ======= Rodapé ======= -->
+  <footer class="footer">
+    <button class="back-top" id="back-top" type="button">Voltar ao início</button>
+    <div class="footer-links">
+      <div><h3>Conheça-nos</h3><a href="#">Sobre o projeto</a><a href="#">Portfólio</a></div>
+      <div><h3>Ajuda</h3><a href="#">Sua conta</a><a href="#">Frete e prazo</a></div>
+      <div><h3>Tecnologias</h3><a href="#">HTML5 semântico</a><a href="#">CSS Grid/Flexbox</a><a href="#">JavaScript puro</a></div>
+    </div>
+    <p class="disclaimer">
+      Projeto de estudo e portfólio, sem vínculo com a Amazon. Nenhuma compra real é feita aqui.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
